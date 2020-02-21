@@ -21,7 +21,7 @@ using namespace ThreePhaseControllerNamespace;
 
 volatile bool ThreePhaseController::enabled = false;
 volatile bool ThreePhaseController::isForwardTorque;
-volatile u1 ThreePhaseController::dampingVelocityGain = 0;
+volatile u1 ThreePhaseController::dampingVelocityGain = 6;
 volatile ThreePhaseController::Amplitude ThreePhaseController::targetAmplitude(0);
 
 volatile Atomic<u2> ThreePhaseController::loopCount(0);

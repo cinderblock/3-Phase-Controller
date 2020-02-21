@@ -50,9 +50,7 @@ typedef struct {
   u1 amplitude;
 } CalibrationCommand;
 
-typedef struct {
-  s2 command;
-} PushCommand;
+typedef struct { s2 command; } PushCommand;
 
 typedef struct {
   u1 mode;
@@ -81,9 +79,7 @@ typedef struct {
  */
 typedef CommandFormat USBDataOUTShape;
 
-typedef struct {
-  Fault fault;
-} FaultData;
+typedef struct { Fault fault; } FaultData;
 
 typedef struct {
   ThreePhaseDriver::PhasePosition position;
@@ -108,6 +104,9 @@ typedef struct {
 
   u2 controlLoops;
   u2 mlxFailedCRCs;
+  s4 extra4;
+  s2 extra2;
+  s1 extra1;
 } NormalData;
 
 typedef struct {
@@ -136,6 +135,10 @@ typedef struct {
  * Shape of data going IN to host
  */
 typedef DataFormat USBDataINShape;
+
+template <typename T> constexpr T const &max(T const &a, T const &b) { return a > b ? a : b; }
+
+static_assert(max(sizeof(NormalData), sizeof(ManualData)) == 18, "Data has fixed size");
 
 static_assert(sizeof(USBDataOUTShape) <= REPORT_SIZE, "Data going OUT of HOST must be shorter than REPORT_SIZE");
 static_assert(sizeof(USBDataINShape) <= REPORT_SIZE, "Data going IN to HOST must be shorter than REPORT_SIZE");

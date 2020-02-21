@@ -131,17 +131,17 @@ ThreePhaseDriver::PhasePosition ThreePhasePositionEstimator::advance(u1 steps) {
 void ThreePhasePositionEstimator::getAndProcessNewHallState() {
   u1 const state = HallWatcher::getState();
 
-  if (state == 1)
-    drivePhaseHallEstimate = 256;
-  if (state == 2)
+  if (state == 0b010)
     drivePhaseHallEstimate = 0;
-  if (state == 3)
+  if (state == 0b011)
     drivePhaseHallEstimate = 128;
-  if (state == 4)
-    drivePhaseHallEstimate = 512;
-  if (state == 5)
+  if (state == 0b001)
+    drivePhaseHallEstimate = 256;
+  if (state == 0b101)
     drivePhaseHallEstimate = 384;
-  if (state == 6)
+  if (state == 0b100)
+    drivePhaseHallEstimate = 512;
+  if (state == 0b110)
     drivePhaseHallEstimate = 640;
 }
 
@@ -224,7 +224,12 @@ void ThreePhasePositionEstimator::handleNewMagnetometerPositionReading(u2 alpha)
   //      << numberOfCycles << estimate << position << delta << v << MLX90363::getRoll()
   //      << Printer::Special::End;
 
+  const u2 velocityPhaseLagGain = 200;
+
+  const s4 phaseLag = s4(v) * velocityPhaseLagGain;
+
   ATOMIC_BLOCK(ATOMIC_FORCEON) {
+    phaseAdvanceMagCachedAmount = phaseLag;
     driveVelocityMagEstimate = v;
     drivePhaseMagEstimate = position;
     // Re-enable this long alpha handler

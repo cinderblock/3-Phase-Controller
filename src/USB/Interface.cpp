@@ -104,6 +104,9 @@ bool CALLBACK_HID_Device_CreateHIDReport(USB_ClassInfo_HID_Device_t *const HIDIn
 
     data->normal.mlxFailedCRCs = MLX90363::getCRCFailures();
     data->normal.controlLoops = ThreePhaseController::getLoopCount();
+
+    data->normal.extra4 = ThreePhasePositionEstimator::getCachedMagnetometerPhaseAdvanceAmount();
+
     break;
   }
 
